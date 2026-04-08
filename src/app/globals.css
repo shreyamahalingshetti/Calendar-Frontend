@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-primary: hsl(199, 89%, 48%);
+  --color-primary-dark: hsl(208, 90%, 30%);
+  --color-weekend: hsl(199, 89%, 45%);
+  --color-ink: hsl(215, 25%, 18%);
+  --color-ink-muted: hsl(215, 15%, 45%);
+  --color-ink-faint: hsl(215, 10%, 72%);
+  --color-white: #ffffff;
+  --color-paper: #f8f9fb;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background: hsl(210, 20%, 85%);
+  color: var(--color-ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+textarea {
+  font-family: var(--font-body);
+}

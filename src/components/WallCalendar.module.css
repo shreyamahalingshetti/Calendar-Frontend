@@ -1,0 +1,152 @@
+/* ── Page wrapper ── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 16px 48px;
+  background: hsl(210, 22%, 84%);
+}
+
+/* ── Spring binding (SVG) ── */
+.springWrap {
+  width: 100%;
+  max-width: 520px;         /* matches the card exactly */
+  position: relative;
+  z-index: 10;
+  margin-bottom: -14px;    /* lower half of rings sits over the card top */
+  line-height: 0;
+}
+
+.springSvg {
+  width: 100%;
+  height: 28px;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 3px 5px hsla(220, 30%, 8%, 0.35));
+}
+
+/* ── Calendar card ── */
+.card {
+  width: 100%;
+  max-width: 520px;
+  background: #fff;
+  border-radius: 2px 2px 14px 14px;
+  box-shadow:
+    0 14px 52px hsla(215, 30%, 12%, 0.30),
+    0 2px 8px   hsla(215, 30%, 12%, 0.12);
+  overflow: hidden;
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+/* ── Page-turn animation ── */
+.anim_next {
+  animation: turnNext 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.anim_prev {
+  animation: turnPrev 320ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+@keyframes turnNext {
+  0%   { opacity: 1; transform: perspective(900px) rotateY(0deg); }
+  45%  { opacity: 0; transform: perspective(900px) rotateY(-20deg) scaleX(0.91); }
+  55%  { opacity: 0; transform: perspective(900px) rotateY(13deg)  scaleX(0.91); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0deg); }
+}
+@keyframes turnPrev {
+  0%   { opacity: 1; transform: perspective(900px) rotateY(0deg); }
+  45%  { opacity: 0; transform: perspective(900px) rotateY(20deg)  scaleX(0.91); }
+  55%  { opacity: 0; transform: perspective(900px) rotateY(-13deg) scaleX(0.91); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0deg); }
+}
+
+/* ── Nav strip (lives between hero and body) ── */
+.navStrip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-bottom: 1px solid hsl(215, 16%, 92%);
+  background: hsl(210, 20%, 98%);
+}
+
+.navBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: hsl(215, 16%, 94%);
+  color: hsl(215, 20%, 35%);
+  flex-shrink: 0;
+  transition: background 140ms, color 140ms, transform 120ms;
+}
+.navBtn:hover  { background: var(--accent, hsl(199,89%,48%)); color: #fff; transform: scale(1.08); }
+.navBtn:active { transform: scale(0.93); }
+
+.rangeInfo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 28px;
+}
+
+.rangeLabel {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: hsl(215, 20%, 22%);
+  letter-spacing: 0.01em;
+}
+
+.rangeHint {
+  font-size: 0.7rem;
+  color: hsl(215, 14%, 62%);
+}
+
+.clearBtn {
+  font-size: 1rem;
+  line-height: 1;
+  color: hsl(215, 14%, 60%);
+  padding: 0 3px;
+  transition: color 130ms, transform 120ms;
+}
+.clearBtn:hover { color: hsl(4, 78%, 50%); transform: scale(1.25); }
+
+/* ── Body (notes + grid) ── */
+.body {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 14px 18px 18px 16px;
+  background: #fff;
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  background: hsl(215, 16%, 90%);
+  margin: 0 14px;
+  flex-shrink: 0;
+}
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  .page   { padding: 8px 8px 32px; }
+  .spiral { gap: 13px; padding: 0 14px; }
+  .coil   { width: 14px; height: 17px; border-width: 2.5px; }
+  .body {
+    flex-direction: column;
+    padding: 10px 12px 14px;
+    gap: 12px;
+  }
+  .divider {
+    width: 100%;
+    height: 1px;
+    align-self: auto;
+    margin: 0;
+  }
+}

@@ -1,0 +1,64 @@
+/* Matches the reference: compact Notes column on the left */
+.wrap {
+  /* Fixed narrow column — same as in the reference image */
+  width: 120px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: hsl(215, 15%, 42%);
+}
+
+/* ── Lined notepad ── */
+.lined {
+  position: relative;
+  flex: 1;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rule {
+  width: 100%;
+  height: 1px;
+  background: hsl(215, 14%, 86%);
+}
+
+.ta {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 112px;  /* 7 lines × ~16px line-height */
+  background: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+  font-size: 0.65rem;
+  line-height: 16px;
+  color: hsl(215, 20%, 22%);
+  overflow: hidden;
+  padding: 0 2px;
+  caret-color: hsl(199, 89%, 42%);
+}
+
+.ta::placeholder { color: transparent; }
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  .wrap {
+    width: 100%;
+  }
+  .ta { min-height: 72px; }
+}

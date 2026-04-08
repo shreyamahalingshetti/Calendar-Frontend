@@ -1,0 +1,150 @@
+/* ── Outer wrapper ── */
+.wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Day-of-week header row ── */
+.headers {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin-bottom: 2px;
+}
+
+.hdr {
+  text-align: center;
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: hsl(215, 15%, 52%);
+  padding: 2px 0 4px;
+}
+
+.hdrWeekend {
+  color: hsl(199, 89%, 42%);
+}
+
+/* ── 7-column grid of day cells ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+}
+
+/* ── Individual day cell ── */
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 130ms ease, transform 110ms ease;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.num {
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1;
+  color: hsl(215, 20%, 20%);
+  transition: color 130ms ease;
+}
+
+.cell:hover:not(.cellStart):not(.cellEnd) {
+  background: hsl(199, 89%, 93%);
+  transform: scale(1.12);
+  z-index: 1;
+}
+.cell:active { transform: scale(0.94); }
+
+/* ── Greyed-out (other months) ── */
+.cellOther .num {
+  color: hsl(215, 10%, 80%);
+  font-weight: 400;
+}
+
+/* ── Weekend ── */
+.cellWeekend .num {
+  color: hsl(199, 89%, 42%);
+}
+
+/* ── Today ── */
+.cellToday {
+  background: hsl(199, 89%, 93%);
+}
+.cellToday .num {
+  color: hsl(199, 89%, 32%);
+  font-weight: 700;
+}
+.cellToday::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: hsl(199, 89%, 42%);
+}
+
+/* ── Range: in-between days ── */
+.cellBetween {
+  background: hsl(199, 89%, 90%);
+  border-radius: 0;
+}
+.cellBetween .num { color: hsl(199, 89%, 28%); }
+
+/* ── Range endpoints ── */
+.cellStart,
+.cellEnd {
+  background: var(--accent, hsl(199,89%,48%));
+  border-radius: 4px;
+  box-shadow: 0 2px 8px hsla(199,89%,40%,.45);
+  z-index: 2;
+}
+.cellStart .num,
+.cellEnd .num {
+  color: #fff !important;
+  font-weight: 700;
+}
+.cellStart:hover, .cellEnd:hover {
+  transform: scale(1.14);
+  box-shadow: 0 4px 14px hsla(199,89%,40%,.55);
+  background: var(--accent, hsl(199,89%,48%)) !important;
+}
+
+/* Connect start to range */
+.cellStart:not(.cellSingle) {
+  border-radius: 4px 0 0 4px;
+}
+.cellEnd:not(.cellSingle) {
+  border-radius: 0 4px 4px 0;
+}
+.cellSingle {
+  border-radius: 4px !important;
+}
+
+/* ── Holiday dot ── */
+.hDot {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: hsl(25, 90%, 52%);
+}
+.cellStart .hDot,
+.cellEnd .hDot {
+  background: hsla(0,0%,100%,.65);
+}
+
+/* ── Holiday cell ── */
+.cellHoliday .num { font-style: normal; }
+
+/* ── Responsive ── */
+@media (max-width: 540px) {
+  .num { font-size: 0.64rem; }
+  .hdr { font-size: 0.52rem; }
+}
